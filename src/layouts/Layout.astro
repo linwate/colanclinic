@@ -228,6 +228,7 @@ const serifFontHref =
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'MedicalClinic',
+      '@id': 'https://colanclinic.com/#clinic',
       name: '鈷嵐診所',
       alternateName: ['Colan Clinic', 'ゴラン診療所'],
       description: '神經科暨疼痛專科診所，提供超音波導引注射、PRP、神經解套、BMAC再生醫學',
@@ -249,12 +250,12 @@ const serifFontHref =
         longitude: 121.4676,
       },
       hasMap: 'https://maps.app.goo.gl/WYC9Hb8qjyi6CbLj8',
-      medicalSpecialty: ['Neurology', 'PainMedicine', 'RegenerativeMedicine'],
-      reviewedBy: {
-        '@type': 'Physician',
-        name: '林瑋德',
-        alternateName: 'Lin Wei-De',
-      },
+      medicalSpecialty: ['https://schema.org/Neurologic', 'https://schema.org/Musculoskeletal'],
+      employee: { '@id': 'https://twmedpro.tw/drlinwate/#physician' },
+      openingHoursSpecification: [
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Wednesday', 'Friday'], opens: '09:00', closes: '12:00' },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday', 'Thursday'], opens: '18:00', closes: '21:00' },
+      ],
       sameAs: [
         'https://line.me/R/ti/p/@twmedpro',
         'https://twmedpro.tw',
@@ -262,19 +263,16 @@ const serifFontHref =
       ],
     })} />
 
-    <!-- Physician structured data (top-level, complements embedded one above) -->
+    <!-- Physician structured data; linked to MedicalClinic via @id -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Physician',
+      '@id': 'https://twmedpro.tw/drlinwate/#physician',
       name: '林瑋德',
       alternateName: 'Lin Wei-De',
       jobTitle: '疼痛科醫師・神經科專科',
-      worksFor: {
-        '@type': 'MedicalClinic',
-        name: '鈷嵐診所',
-        url: 'https://colanclinic.com',
-      },
-      medicalSpecialty: ['Neurology', 'Pain Medicine', 'Regenerative Medicine'],
+      worksFor: { '@id': 'https://colanclinic.com/#clinic' },
+      medicalSpecialty: ['https://schema.org/Neurologic', 'https://schema.org/Musculoskeletal'],
       url: `https://colanclinic.com/${lang}/`,
       sameAs: [
         'https://twmedpro.tw',

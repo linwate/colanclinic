@@ -306,7 +306,8 @@ export const ja = {
     hours_label: '診療時間',
     hours_main: '健康保険外来 月・水・金 午前 9:00–12:00',
     hours_sub: '複合評価専門外来 火・木 夜 18:00–21:00',
-    reservation_note: '複合評価専門外来は予約制・祝日休診',
+    reservation_note: '複合評価専門外来は予約制',
+    closed_note: '祝日休診',
     copyright_brand: 'ゴラン診療所｜新北市蘆洲区',
   },
   hours: {

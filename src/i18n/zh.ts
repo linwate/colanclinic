@@ -296,7 +296,8 @@ export const zh = {
     hours_label: '門診時間',
     hours_main: '健保門診 週一、三、五 上午 9:00–12:00',
     hours_sub: '特約門診 週二、四 晚上 18:00–21:00',
-    reservation_note: '特約門診採預約制・國定假日休診',
+    reservation_note: '特約門診採預約制',
+    closed_note: '國定假日休診',
     copyright_brand: '鈷嵐診所｜新北市蘆洲區',
   },
   hours: {

@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import { useTranslations } from '../../i18n'
 
 const lang = 'en' as const
+const t = useTranslations(lang)
 
 const lineUrl = 'https://line.me/R/ti/p/@twmedpro'
 const waUrl = 'https://wa.me/886900000000'
@@ -9,39 +11,45 @@ const mailUrl = 'mailto:info@colanclinic.com'
 
 const tiers = [
   {
-    label: 'Tier 0 · Specialist Clinic',
-    items: 'Consultation fee NTD 500 · Ultrasound assessment NTD 600 per zone; ultrasound fee included in same-day treatment fee',
-    fee: 'From 1,100',
-    desc: 'Specialist Clinic appointments are by reservation. Consultations are unhurried, with real-time ultrasound assessment as standard.',
+    label: 'Tier 1 · NHI Clinic',
+    items: 'General neurology clinic, arterial stiffness evaluation (when NHI criteria are met)',
+    fee: 'NHI co-payment applies',
+    desc: 'For initial evaluation and routine follow-up, with focused ultrasound assessment. Arterial stiffness evaluation is available as a self-pay option if NHI criteria are not met.',
   },
   {
-    label: 'Tier 1 · Foundation Injection Therapy',
+    label: 'Tier 2 · Specialist Clinic',
+    items: 'Registration & consultation NTD 500 · Ultrasound assessment NTD 600 per area; the ultrasound fee is applied toward same-day treatment',
+    fee: 'From 1,100',
+    desc: 'By appointment only. Consultations are unhurried, with real-time ultrasound assessment as standard.',
+  },
+  {
+    label: 'Tier 3 · Foundation Injection Therapy',
     items: 'Ultrasound-guided injection, prolotherapy, acupotomy, intra-articular hyaluronic acid',
     fee: '1,500–6,500',
     desc: 'Suitable for first-time regenerative medicine patients, mild to moderate injury, or chronic pain. Priced by treatment site and number of injections.',
   },
   {
-    label: 'Tier 2 · Blood-Based & Vascular Therapy',
+    label: 'Tier 4 · Blood-Based & Vascular Therapy',
     items: 'PRP, SportVis, TAME',
     fee: '12,000–30,000',
     desc: 'Autologous blood or vascular intervention therapies. Suitable for moderate to severe injury, tendon degeneration, and chronic joint pain.',
   },
   {
-    label: 'Tier 3 · Cell Regeneration Therapy',
+    label: 'Tier 5 · Cell Regeneration Therapy',
     items: 'BMAC, Amniotic Matrix',
     fee: '25,000–75,000',
     desc: 'Advanced regenerative options for severe degeneration, treatment-resistant pain, or cases where PRP has shown limited effect.',
   },
   {
-    label: 'Tier 4 · Combination Procedures',
+    label: 'Tier 6 · Combination Procedures',
     items: 'Custom combination therapy, PRP + localized autologous fat injection',
-    fee: 'From 70,000 / by assessment',
+    fee: 'From 70,000 (by assessment)',
     desc: 'For complex or multi-site conditions. A personalized treatment plan is designed by your doctor after assessment.',
   },
   {
-    label: 'Tier 5 · Neuromodulation Therapy',
+    label: 'Tier 7 · Neuromodulation Therapy',
     items: 'Nerve hydrodissection (with B12), botulinum toxin',
-    fee: '1,500–25,000+',
+    fee: '1,500–25,000',
     desc: 'For nerve compression, chronic neuropathic pain, and muscle spasm-related conditions.',
   },
 ]
@@ -50,23 +58,45 @@ const tiers = [
 <Layout
   lang={lang}
   pathname="pricing"
-  title="Treatment Fee Reference｜Colan Clinic・Luzhou Pain Medicine"
-  description="Self-pay treatment fees at Colan Clinic, including ultrasound-guided injections, PRP, BMAC, TAME, nerve hydrodissection, and regenerative medicine procedures."
+  title="Fees & Clinic Hours｜Colan Clinic・Luzhou Pain Medicine"
+  description="Colan Clinic hours and fees: NHI Clinic Mon, Wed, Fri mornings; Specialist Clinic Tue, Thu evenings by appointment. Reference fees for ultrasound-guided injections, PRP, BMAC, TAME, and nerve hydrodissection, explained in full before treatment."
 >
   <section class="fv-hero">
     <div class="container">
-      <p class="fv-eyebrow">Self-pay Treatment Fees</p>
+      <p class="fv-eyebrow">Clinic Hours & Fees</p>
       <h1>Treatment Fee Reference</h1>
     </div>
   </section>
 
   <section class="fv-section">
     <div class="container">
-      <p>The figures below are reference fees in New Taiwan Dollars (NTD). Final pricing is confirmed at consultation.</p>
-      <p>The following outlines our self-pay treatment fee tiers. All fees are explained clearly by your doctor before any treatment begins. Actual costs depend on the treatment site, procedure complexity, and materials used. The ranges below are for reference.</p>
-      <div class="fv-notice">
-        <strong>⚠️ Note:</strong> These are pre-opening reference fees. Final pricing will be announced before opening. Fees vary by treatment area, number of injections, and medication used.
+      <p>Below are reference fee ranges for our clinics and treatments, in New Taiwan Dollars (NTD). Actual costs depend on the treatment site, procedure complexity, and materials used. All fees are explained in full by your doctor before treatment, and treatment proceeds only with your consent.</p>
+    </div>
+  </section>
+
+  <section class="fv-section" id="hours">
+    <div class="container">
+      <h2>{t.hours.title}</h2>
+      <div class="pricing-table-wrapper">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Clinic & Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.hours.slots.map((slot) => (
+              <tr>
+                <td class="tier-label">{slot.day}</td>
+                <td class="tier-items">{slot.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+      <p>{t.hours.note}</p>
+      <p>Phone: <a href={`tel:+886${t.hours.phone.replace(/[^\d]/g, '').replace(/^0/, '')}`}>+886 {t.hours.phone.replace(/^\(0(\d+)\)/, '$1')}</a></p>
     </div>
   </section>
 
@@ -104,8 +134,8 @@ const tiers = [
       <ul>
         <li>All fees are explained in full before treatment. Procedures only proceed with your consent.</li>
         <li>Registration and consultation fees are cash only.</li>
-        <li>Private treatment procedures accept cash (NTD) and major credit cards (Visa, Mastercard).</li>
-        <li>For pre-paid multi-session packages, unused sessions are refundable upon request.</li>
+        <li>Self-pay treatments accept cash (NTD) and major credit cards (Visa, Mastercard).</li>
+        <li>For pre-paid multi-session packages, refunds for unused sessions follow applicable regulations and the agreed terms. See details below.</li>
         <li>Any fee changes will be announced in advance.</li>
       </ul>
     </div>

@@ -1,46 +1,54 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import { useTranslations } from '../../i18n'
 
 const lang = 'zh' as const
+const t = useTranslations(lang)
 
 const lineUrl = 'https://line.me/R/ti/p/@twmedpro'
 const mailUrl = 'mailto:info@colanclinic.com'
 
 const tiers = [
   {
-    label: '第零層 ・ 複雜評估特約門診',
-    items: '掛號診察費 500・超音波評估 600（每區），超音波評估費用計入當日治療費用',
-    fee: '1,100 起',
-    desc: '複雜評估特約門診採預約制，時間較充裕，可深入討論治療計畫。超音波即時評估為標準配備。',
+    label: '第一層 ・ 健保門診',
+    items: '神經科一般門診、動脈硬化評估（符合健保條件者）',
+    fee: '依健保規定收取部分負擔',
+    desc: '適合初診評估與常規追蹤，超音波重點評估。動脈硬化評估不符合健保條件時，可選擇自費。',
   },
   {
-    label: '第一層 ・ 基礎注射治療',
+    label: '第二層 ・ 複雜評估特約門診',
+    items: '掛號診察費 500・超音波評估 600（每區），超音波評估費用計入當日治療費用',
+    fee: '1,100 起',
+    desc: '採預約制，時間較充裕，可深入討論治療計畫。超音波即時評估為標準配備。',
+  },
+  {
+    label: '第三層 ・ 基礎注射治療',
     items: '超音波導引注射、增生療法、針刀整合治療、關節內玻尿酸',
     fee: '1,500–6,500',
     desc: '適合初次嘗試再生醫學、輕中度損傷、慢性疼痛的患者。依治療部位與注射次數計費。',
   },
   {
-    label: '第二層 ・ 血液再生與血管治療',
+    label: '第四層 ・ 血液再生與血管治療',
     items: 'PRP、SportVis、TAME',
     fee: '12,000–30,000',
     desc: '自體血液或血管介入治療，適合中重度損傷、肌腱退化、慢性關節疼痛。',
   },
   {
-    label: '第三層 ・ 細胞再生治療',
+    label: '第五層 ・ 細胞再生治療',
     items: 'BMAC、羊膜基質',
     fee: '25,000–75,000',
     desc: '進階再生選項，適合嚴重退化、頑固性疼痛、PRP 效果有限的患者。',
   },
   {
-    label: '第四層 ・ 複合術式',
+    label: '第六層 ・ 複合術式',
     items: '客製複合療程、PRP + 局部自體脂肪注射',
-    fee: '依評估 / 70,000 起',
+    fee: '70,000 起（依評估）',
     desc: '針對複雜或多部位損傷，由醫師評估後設計個人化治療計畫。',
   },
   {
-    label: '第五層 ・ 神經調控治療',
+    label: '第七層 ・ 神經調控治療',
     items: '神經解套注射（含 B12）、肉毒桿菌',
-    fee: '1,500–25,000 起',
+    fee: '1,500–25,000',
     desc: '針對神經壓迫、慢性神經痛、肌肉痙攣等神經調控需求。',
   },
 ]
@@ -49,23 +57,45 @@ const tiers = [
 <Layout
   lang={lang}
   pathname="pricing"
-  title="診療費用參考｜鈷嵐診所・蘆洲疼痛治療"
-  description="鈷嵐診所複雜評估特約門診費用說明，包含超音波導引注射、PRP、BMAC、TAME、神經解套等再生醫學療程收費標準，費用於評估後完整說明，收費透明。"
+  title="診療費用與門診時間｜鈷嵐診所・蘆洲疼痛治療"
+  description="鈷嵐診所門診時間與診療費用說明：健保門診週一、三、五上午，複雜評估特約門診週二、四晚上（預約制）。包含超音波導引注射、PRP、BMAC、TAME、神經解套等療程參考費用，治療前完整說明。"
 >
   <section class="fv-hero">
     <div class="container">
-      <p class="fv-eyebrow">複雜評估特約門診費用</p>
+      <p class="fv-eyebrow">門診時間・診療費用</p>
       <h1>診療費用參考</h1>
     </div>
   </section>
 
   <section class="fv-section">
     <div class="container">
-      <p>以下數字為診所收費參考，單位為新台幣（NTD），實際費用於評估後說明。</p>
-      <p>以下為鈷嵐診所複雜評估特約門診各項療程的收費層級說明。所有費用於治療前會由醫師完整說明，確認後才進行治療。實際費用依治療部位、療程複雜度與材料用量而定，以下為參考區間。</p>
-      <div class="fv-notice">
-        <strong>⚠️ 注意：</strong>以下為開業前參考費用，實際費用將於正式開業前公告。費用因治療部位、注射次數及藥劑種類而異，詳細報價請於評估後確認。
+      <p>以下為鈷嵐診所各項門診與療程的收費參考區間，單位為新台幣（NTD）。實際費用依治療部位、療程複雜度與材料用量而定，所有費用於治療前由醫師完整說明，確認後才進行治療。</p>
+    </div>
+  </section>
+
+  <section class="fv-section" id="hours">
+    <div class="container">
+      <h2>{t.hours.title}</h2>
+      <div class="pricing-table-wrapper">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>星期</th>
+              <th>門診與時段</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.hours.slots.map((slot) => (
+              <tr>
+                <td class="tier-label">{slot.day}</td>
+                <td class="tier-items">{slot.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+      <p>{t.hours.note}</p>
+      <p>預約電話：<a href={`tel:${t.hours.phone.replace(/[^\d]/g, '')}`}>{t.hours.phone}</a></p>
     </div>
   </section>
 
@@ -104,7 +134,7 @@ const tiers = [
         <li>所有費用均於治療前完整說明，患者同意後才進行</li>
         <li>掛號及診察費僅接受現金付款</li>
         <li>自費治療項目接受現金及信用卡（Visa、Mastercard）</li>
-        <li>預付多次療程中尚未施作的次數，可依消費者保護法申請退費</li>
+        <li>預付多次療程中尚未施作的次數，依相關法令與合約約定辦理退費，詳見下方說明</li>
         <li>費用如有調整將提前公告</li>
       </ul>
     </div>
